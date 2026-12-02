@@ -1,0 +1,365 @@
+.sidebar {
+  width: 250px;
+  background: transparent;
+  height: 100vh;
+  padding: 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-right: 2px solid #000000;
+  box-sizing: border-box;
+  color: black;
+}
+
+.sidebar-section {
+  display: flex;            
+  flex-direction: column; 
+  height: 100%;
+}
+
+.sidebar-title {
+  font-size: 20px; /* nhỏ hơn chút */
+  font-weight: 600; /* đỡ dày */
+  color: #333;
+  margin-bottom: 5px; /* giảm khoảng cách */
+  text-align: center;
+  padding-bottom: 4px; /* giảm padding */
+  text-transform: uppercase;
+  letter-spacing: 0.5px; /* giảm khoảng cách chữ */
+  line-height: 1.2; /* tăng độ thoáng */
+}
+
+
+.news-list {
+  list-style: none;
+  padding: 0 12px;
+  margin: 0;
+  width: 90%;
+}
+
+.news-list li {
+  margin-bottom: 16px;
+}
+
+.news-list a {
+  display: flex;
+  align-items: flex-start;
+  font-size: 16px;
+  color: #860101; /* Tăng độ đậm */
+  text-decoration: none;
+  padding: 6px 6px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  line-height: 1.5;
+  text-align: start;
+  font-weight: bold;
+}
+
+.news-list a:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #003a78;
+}
+
+.news-icon {
+  margin-right: 5px;
+  font-size: 20px;
+  color: #888;
+  flex-shrink: 0;
+}
+
+.trend-name-wrapper {
+  text-align: center;
+}
+
+.trend-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff2b0;
+  background-color: #320259;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-block;
+  margin: 0 auto 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: zoomInOut 3s ease-in-out infinite;
+}
+
+@keyframes zoomInOut {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+
+.underline {
+  height: 2px;
+  background-color: #ffd700;
+  width: 80%;
+  margin: 0 auto;
+  border-radius: 1px;
+  margin-bottom: 10px;
+}
+
+/* Ranking styles */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s;
+  overflow: hidden;
+}
+
+.ranking-item:hover {
+  background: #e9ecef;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.ranking-position {
+  font-size: 16px;
+  font-weight: bold;
+  color: #495057;
+  min-width: 24px;
+  text-align: center;
+}
+
+.ranking-item:nth-child(1) .ranking-position {
+  color: #ffd700; /* Gold */
+}
+
+.ranking-item:nth-child(2) .ranking-position {
+  color: #929292; /* Silver */
+}
+
+.ranking-item:nth-child(3) .ranking-position {
+  color: #cd7f32; /* Bronze */
+}
+
+.ranking-avatar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e0e0e0;
+}
+
+.ranking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.ranking-name {
+  font-size: 14px;
+  color: #222;
+  font-weight: 500;
+  white-space: nowrap;      
+  overflow: hidden;        
+  text-overflow: ellipsis; 
+  max-width: 65px;
+}
+
+.ranking-score {
+  font-size: 12px;
+  color: #666;
+  font-weight: 400;
+}
+
+/* ===== THÊM PHẦN KHUNG ẢNH ĐỘNG CHO RANK 1 ===== */
+
+/* Container cho avatar rank 1 */
+/* ============ CƠ BẢN ============ */
+.ranking-avatar-container {
+  position: relative;
+  display: inline-block;
+}
+
+.ranking-avatar-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: block;
+}
+
+/* ============ VIỀN XUNG QUANH AVATAR ============ */
+.golden-frame,
+.silver-frame,
+.bronze-frame {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background-size: 300% 300%;
+  z-index: -1;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.golden-frame {
+  background: linear-gradient(45deg, #ffd700, #ffed4a, #ffd700);
+  animation: rotateFrame 3s linear infinite, shimmer 2s ease-in-out infinite;
+}
+
+.silver-frame {
+  background: linear-gradient(45deg, #c0c0c0, #f0f0f0, #c0c0c0);
+  animation: rotateFrame 3s linear infinite, shimmer 2s ease-in-out infinite;
+}
+
+.bronze-frame {
+  background: linear-gradient(45deg, #cd7f32, #ffb366, #cd7f32);
+  animation: rotateFrame 3s linear infinite, shimmer 2s ease-in-out infinite;
+}
+
+/* ============ BIỂU TƯỢNG TRÊN/DƯỚI AVATAR ============ */
+
+/* Rank 1: Vương miện trên đầu */
+.crown-icon {
+  position: absolute;
+  top: -10px;
+  left: 15px;
+  transform: translateX(-50%);
+  font-size: 16px;
+  z-index: 10;
+  animation: bounce 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* ============ ANIMATION ============ */
+@keyframes rotateFrame {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ============ HOVER HIỆU ỨNG CHO RANK 1 ============ */
+.rank-1-avatar:hover .ranking-avatar-icon {
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+}
+
+.rank-1-avatar:hover .golden-frame {
+  animation-duration: 1.5s;
+}
+
+.rank-1-avatar:hover .crown-icon {
+  font-size: 18px;
+  animation-duration: 0.8s;
+}
+
+/* ============ THIẾT KẾ ĐẶC BIỆT CHO RANK 1 ============ */
+.ranking-item:nth-child(1) {
+  background: linear-gradient(135deg, #fff9c4, #f8f9fa);
+  border: 2px solid #ffd700;
+  box-shadow: 0 4px 8px rgba(255, 215, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.ranking-item:nth-child(1):hover {
+  background: linear-gradient(135deg, #fff59d, #e9ecef);
+  box-shadow: 0 6px 12px rgba(255, 215, 0, 0.3);
+}
+
+/* ============ ĐẢM BẢO KHÔNG GÂY ĐÈ HIỆU ỨNG ============ */
+.ranking-item .rank-1-avatar {
+  margin: 3px;
+}
+
+/* ==== HIỆU ỨNG ĐẶC BIỆT CHO RANK 2 ==== */
+.ranking-item:nth-child(2) {
+  background: linear-gradient(135deg, #e0e0e0, #f8f9fa);
+  border: 2px solid #c0c0c0;
+  box-shadow: 0 4px 8px rgba(192, 192, 192, 0.2);
+  transition: all 0.3s ease;
+}
+
+.ranking-item:nth-child(2):hover {
+  background: linear-gradient(135deg, #bfc0c0, #e9ecef);
+  box-shadow: 0 6px 12px rgba(192, 192, 192, 0.3);
+}
+
+.rank-2-avatar:hover .ranking-avatar-icon {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+.rank-2-avatar:hover .silver-frame {
+  animation-duration: 1.5s;
+}
+
+/* ==== HIỆU ỨNG ĐẶC BIỆT CHO RANK 3 ==== */
+.ranking-item:nth-child(3) {
+  background: linear-gradient(135deg, #d9b38c, #f8f9fa);
+  border: 2px solid #cd7f32;
+  box-shadow: 0 4px 8px rgba(205, 127, 50, 0.2);
+  transition: all 0.3s ease;
+}
+
+.ranking-item:nth-child(3):hover {
+  background: linear-gradient(135deg, #bb834d, #e9ecef);
+  box-shadow: 0 6px 12px rgba(205, 127, 50, 0.3);
+}
+
+.rank-3-avatar:hover .ranking-avatar-icon {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+.rank-3-avatar:hover .bronze-frame {
+  animation-duration: 1.5s;
+}
+
+.my-score {
+  margin-top: auto;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  background-color: #ecf0f1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  text-align: center;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+}

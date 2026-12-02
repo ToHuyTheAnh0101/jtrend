@@ -1,0 +1,10 @@
+.feed {
+    padding: 20px;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+}

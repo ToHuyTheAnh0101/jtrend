@@ -1,0 +1,24 @@
+.search-page {
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* padding-top: 20px; */
+    color: white;
+}
+
+.search-content {
+    /* margin-top: 20px; */
+    text-align: center;
+}
+
+.search-input {
+    width: 300px;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+    background-color: #262626;
+    color: white;
+}
